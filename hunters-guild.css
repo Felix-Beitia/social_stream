@@ -8,7 +8,7 @@
    USE
      https://socialstream.ninja/dock.html?session=YOUR_SESSION
        &scale=0.75&showtime=10000&fadeout
-       &css=https://cdn.jsdelivr.net/gh/Felix-Beitia/social_stream@chat-tema/hunters-guild.css
+       &css=https://raw.githack.com/Felix-Beitia/social_stream/chat-tema/hunters-guild.css
 
    Requires the DEFAULT dock layout: keep large avatar, two lines,
    split, compact, bubble and horizontal modes OFF.
@@ -818,3 +818,51 @@ body::after {
 #output .highlight-chat { box-sizing: border-box !important; }
 /* SSN limita el nombre a 220px y eso recorta la píldora MIEMBRO. */
 #output .hl-name { max-width: 100% !important; }
+
+/* ==================================================================
+   8 · ALINEACIÓN CON MENSAJES LARGOS
+   ------------------------------------------------------------------
+   El avatar va arriba, a la altura del nombre, y el icono de la
+   plataforma vive en la MISMA celda que el avatar: los dos se mueven
+   juntos aunque el mensaje ocupe varias líneas o la escala cambie.
+   El nombre largo termina en «…» en vez de cortarse a secas.
+   ================================================================== */
+#output .highlight-chat .hl-profile-pic { align-self: start !important; }
+#output .highlight-chat .hl-source-type {
+  position: relative !important;
+  left: auto !important;
+  top: auto !important;
+  grid-area: avatar;
+  align-self: start;
+  justify-self: end;
+  transform: translate(1px, 31px) !important;
+}
+/* el super chat conserva su sello centrado; el icono lo acompaña */
+#output .highlight-chat.donation .hl-profile-pic { align-self: center !important; }
+#output .highlight-chat.donation .hl-source-type {
+  align-self: center;
+  transform: translate(1px, 30px) !important;
+}
+
+#output .hl-name {
+  display: block !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#output .hl-name > *,
+#output .hl-name::after { vertical-align: middle; }
+#output .hl-badges { margin-left: 7px; }
+#output .highlight-chat[data-member="true"] .hl-name::after,
+#output .highlight-chat.member .hl-name::after { margin-left: 7px; }
+/* el nombre del super chat también termina en «…»; la placa SUPER CHAT
+   se ancla al mensaje, así que este recorte no la toca */
+#output .highlight-chat.donation .hl-name {
+  overflow: hidden !important;
+  text-overflow: ellipsis;
+}
+#output .highlight-chat.firsttime:not(.donation) .hl-name::before {
+  display: inline-block;
+  margin-right: 6px;
+  vertical-align: middle;
+}
