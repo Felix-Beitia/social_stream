@@ -53,6 +53,10 @@
   --f-body:    'Alegreya Sans', 'Inter', -apple-system, 'Segoe UI', sans-serif;
   --f-emoji:   'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
   --fb: 1;
+  /* tamaño de letra: 1 = normal, 0.85 = más pequeña, 1.15 = más grande.
+     Se cambia sin tocar este archivo: en el Custom CSS de SSN, debajo
+     del @import, poner  :root { --letra: 0.85; }  */
+  --letra: 1;
 
   /* ================================================================
      ORNAMENTOS SVG tomados del emblema real (ver 00_REFERENCIA_quest_complete.png)
@@ -260,7 +264,7 @@ body {
 
   font-family: var(--f-display), var(--f-emoji) !important;
   font-weight: 700 !important;
-  font-size: calc(15px * var(--fb)) !important;
+  font-size: calc(15px * var(--fb) * var(--letra)) !important;
   letter-spacing: 0.4px;
   /* el color va aparte (sección 9): solo se fuerza si SSN no manda
      color propio, así &colorednames funciona como interruptor */
@@ -348,7 +352,7 @@ body {
   border: 0 !important;
 
   font-family: var(--f-body), var(--f-emoji) !important;
-  font-size: calc(16px * var(--fb)) !important;     /* Alegreya Sans corre pequeña: 16 equivale al 14.5 de antes */
+  font-size: calc(16px * var(--fb) * var(--letra)) !important;     /* Alegreya Sans corre pequeña: 16 equivale al 14.5 de antes */
   font-weight: 500;
   line-height: 1.38 !important;
   color: var(--qc-text-soft) !important;
@@ -613,7 +617,7 @@ body {
 /* lettering del logo: crema con contorno quemado y doble halo
    (oro caliente por dentro, verde ácido por fuera) */
 #output .highlight-chat.donation .hl-name {
-  font-size: 16.5px !important;
+  font-size: calc(16.5px * var(--letra)) !important;
   font-weight: 900 !important;
   letter-spacing: 1.1px;
   color: #fff8dc !important;
@@ -629,7 +633,7 @@ body {
 
 #output .highlight-chat.donation .hl-message {
   font-family: var(--f-quill), var(--f-emoji) !important;
-  font-size: 16.5px !important;
+  font-size: calc(16.5px * var(--letra)) !important;
   font-style: italic;
   font-weight: 500;
   color: #fff4d2 !important;
@@ -650,7 +654,7 @@ body {
 
   font-family: var(--f-display) !important;
   font-weight: 900;
-  font-size: 21px;
+  font-size: calc(21px * var(--letra));
   letter-spacing: 1.2px;
   color: #fff8d9 !important;
   text-shadow:

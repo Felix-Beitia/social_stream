@@ -15,6 +15,9 @@ cuadro «Custom CSS», pega esta línea y usa el enlace que genera SSN:
 
     @import url("https://raw.githack.com/Felix-Beitia/social_stream/chat-tema/hunters-guild.css");
 
+Letra más pequeña o más grande: debajo de esa línea, en el mismo cuadro, añade
+`:root { --letra: 0.85; }` (1 = normal, 0.85 = más pequeña, 1.15 = más grande).
+
 Funciona con cualquier configuración de SSN (twolines, bubble, compact incluidos).
 
 Colores de nombre de la plataforma (verde miembro y azul moderador de YouTube, el color
