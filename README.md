@@ -10,6 +10,13 @@ Sin los adornos de arriba y abajo de cada mensaje:
 
     &css=https://raw.githack.com/Felix-Beitia/social_stream/chat-tema/hunters-guild-no-crests.css
 
+Desde el propio Social Stream Ninja (sin tocar el enlace): en la sección del Dock,
+cuadro «Custom CSS», pega esta línea y usa el enlace que genera SSN:
+
+    @import url("https://raw.githack.com/Felix-Beitia/social_stream/chat-tema/hunters-guild.css");
+
+Funciona con cualquier configuración de SSN (twolines, bubble, compact incluidos).
+
 Colores de nombre de la plataforma (verde miembro y azul moderador de YouTube, el color
 de cada usuario en Twitch): añade también `&colorednames`. Sin eso, todos los nombres
 van con el color del tema.

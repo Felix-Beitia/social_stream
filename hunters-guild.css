@@ -882,5 +882,37 @@ body::after {
 #output .hl-name[style*="color:"] {
   text-shadow: 0 1px 0 rgba(0,0,0,0.9), 0 0 3px rgba(0,0,0,0.85);
 }
-#output .hl-name[style*="107516" i] { color: #63d86b !important; }  /* miembro YT */
-#output .hl-name[style*="5e84f1" i] { color: #8fb3ff !important; }  /* moderador YT */
+#output .hl-name[style*="107516" i],
+#output .hl-name[style*="16, 117, 22"] { color: #63d86b !important; }  /* miembro YT */
+#output .hl-name[style*="5e84f1" i],
+#output .hl-name[style*="94, 132, 241"] { color: #8fb3ff !important; }  /* moderador YT */
+
+/* ==================================================================
+   10 · MODOS DE SSN: twolines · compact · bubble
+   ------------------------------------------------------------------
+   Esos modos cambian la estructura del mensaje (twolines mete avatar,
+   icono y nombre en .hl-firstline; compact mete todo dentro de
+   .hl-message; bubble le pone fondo al texto). Con display:contents
+   la caja intermedia desaparece y sus piezas vuelven a la rejilla de
+   la cápsula: el mensaje se ve igual que en el modo normal.
+   ================================================================== */
+#output .highlight-chat > .hl-firstline { display: contents !important; }
+/* mismos márgenes que SSN da a los iconos en el modo normal: con
+   margin-bottom:auto quedan arriba, que es lo que espera la sección 8 */
+#output .highlight-chat > .hl-firstline > img.icon,
+#output .highlight-chat.compactmode > .hl-message > img.icon { margin: 1.6px 2px auto 1px !important; }
+
+#output .highlight-chat.compactmode > .hl-message { display: contents !important; }
+#output .highlight-chat.compactmode > .hl-message > .hl-content {
+  grid-area: msg;
+  display: block;
+  min-width: 0;
+}
+
+#output .hl-message.bubble {
+  background: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
