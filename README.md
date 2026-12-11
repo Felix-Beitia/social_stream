@@ -10,5 +10,9 @@ Sin los adornos de arriba y abajo de cada mensaje:
 
     &css=https://raw.githack.com/Felix-Beitia/social_stream/chat-tema/hunters-guild-no-crests.css
 
+Colores de nombre de la plataforma (verde miembro y azul moderador de YouTube, el color
+de cada usuario en Twitch): añade también `&colorednames`. Sin eso, todos los nombres
+van con el color del tema.
+
 Después de subir un cambio, tarda unos minutos en llegar. En OBS: clic derecho en la
 fuente del chat → Propiedades → «Actualizar caché de la página actual».

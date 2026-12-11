@@ -262,8 +262,8 @@ body {
   font-weight: 700 !important;
   font-size: calc(15px * var(--fb)) !important;
   letter-spacing: 0.4px;
-  /* !important obligatorio: SSN pone style="color:#xxx" inline */
-  color: var(--qc-text) !important;
+  /* el color va aparte (sección 9): solo se fuerza si SSN no manda
+     color propio, así &colorednames funciona como interruptor */
   text-shadow: 0 1px 0 rgba(0,0,0,0.75);
 
   overflow: hidden;
@@ -866,3 +866,21 @@ body::after {
   margin-right: 6px;
   vertical-align: middle;
 }
+
+/* ==================================================================
+   9 · COLOR DE NOMBRE DE LA PLATAFORMA (INTERRUPTOR)
+   ------------------------------------------------------------------
+   Sin nada en el enlace: todos los nombres con el color del tema.
+   Añadiendo &colorednames al enlace del dock: se respeta el color que
+   manda la plataforma (YouTube: verde miembro, azul moderador; Twitch:
+   el color que eligió cada usuario). Quitándolo, vuelve al del tema.
+   Los dos tonos de YouTube son muy oscuros para el pergamino: se
+   aclaran conservando su significado. El super chat mantiene siempre
+   su lettering crema (es parte del diseño de la placa).
+   ================================================================== */
+#output .hl-name:not([style*="color:"]) { color: var(--qc-text) !important; }
+#output .hl-name[style*="color:"] {
+  text-shadow: 0 1px 0 rgba(0,0,0,0.9), 0 0 3px rgba(0,0,0,0.85);
+}
+#output .hl-name[style*="107516" i] { color: #63d86b !important; }  /* miembro YT */
+#output .hl-name[style*="5e84f1" i] { color: #8fb3ff !important; }  /* moderador YT */
